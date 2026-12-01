@@ -47,7 +47,10 @@ function kaliteSec(): Kalite {
   return gereken > KUCUK_BOY ? 1080 : 620;
 }
 
-/** children: kapı açılınca içerideki panelde beliren davetiye yazısı */
+/**
+ * children: kapı açılınca içerideki panelde görünen içerik.
+ * İçindeki [data-belir] öğeleri sırayla belirir, [data-ciz] yolları çizilir.
+ */
 export default function GirisKapi({ children }: { children: ReactNode }) {
   const sarmalRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -154,6 +157,22 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
         return;
       }
 
+      const belirenler = gsap.utils.toArray<HTMLElement>(
+        "[data-belir]",
+        icerikRef.current,
+      );
+      const cizilenler = gsap.utils.toArray<SVGPathElement>(
+        "[data-ciz]",
+        icerikRef.current,
+      );
+      const davetiye = gsap.utils.toArray<HTMLElement>(
+        "[data-davetiye]",
+        icerikRef.current,
+      );
+      gsap.set(belirenler, { autoAlpha: 0, y: 18 });
+      gsap.set(davetiye, { opacity: 0 });
+      gsap.set(cizilenler, { strokeDashoffset: 1 });
+
       const durum = { k: 0 };
       gsap
         .timeline({
@@ -168,7 +187,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           durum,
           {
             k: KARE_SAYISI - 1,
-            duration: 0.75,
+            duration: 0.6,
             ease: "none",
             snap: { k: 1 },
             onUpdate: () => cizRef.current(durum.k),
@@ -176,12 +195,31 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           0,
         )
         .to(ipucuRef.current, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0)
-        // kapı tamamen açılınca yazı belirir
-        .fromTo(
-          icerikRef.current,
-          { autoAlpha: 0, y: 24 },
-          { autoAlpha: 1, y: 0, duration: 0.17, ease: "power2.out" },
-          0.75,
+        // kapı tamamen açılınca içerik sırayla belirir, kurdele çizilir
+        .set(icerikRef.current, { autoAlpha: 1 }, 0.6)
+        .to(
+          belirenler,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.1,
+            stagger: 0.06,
+            ease: "power2.out",
+          },
+          0.61,
+        )
+        // davetiye açıkken geri kaydırılırsa kapıyla birlikte solsun
+        .to(davetiye, { opacity: 1, duration: 0.1, ease: "none" }, 0.61)
+        .to(
+          cizilenler,
+          {
+            strokeDashoffset: 0,
+            autoRound: false, // 0-1 arası değer tam sayıya yuvarlanmasın
+            duration: 0.16,
+            stagger: 0.06,
+            ease: "power1.inOut",
+          },
+          0.64,
         )
         // sondaki pay: mobilde adres çubuğu gizlenince scroll biraz kısalır,
         // yazı yine de tam görünür hale gelsin
@@ -194,8 +232,8 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
     <section
       ref={sarmalRef}
       aria-label="Giriş kapısı"
-      // 300vh = kapının scroll uzunluğu; büyütmek animasyonu yavaşlatır
-      className="relative h-[300vh] w-full shrink-0 bg-[#d6b19a] motion-reduce:h-dvh"
+      // 350vh = kapının scroll uzunluğu; büyütmek animasyonu yavaşlatır
+      className="relative h-[350vh] w-full shrink-0 bg-[#d6b19a] motion-reduce:h-dvh"
     >
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <canvas ref={canvasRef} className="block h-full w-full" />
@@ -205,7 +243,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           ref={icerikRef}
           className="invisible absolute inset-0 flex items-center justify-center opacity-0"
         >
-          <div className="flex w-[66%] max-w-md flex-col items-center gap-6 text-center">
+          <div className="w-[70%] max-w-lg">
             {children}
           </div>
         </div>
