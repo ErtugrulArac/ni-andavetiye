@@ -10,6 +10,32 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* gerçek kalp ritmi: güçlü vuruş, hafif vuruş, dinlenme */
+  --animate-kalp: kalp 1.3s infinite;
+
+  @keyframes kalp {
+    0% {
+      transform: scale(1);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+    }
+    11% {
+      transform: scale(1.1);
+      animation-timing-function: ease-in-out;
+    }
+    25% {
+      transform: scale(1);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+    }
+    35% {
+      transform: scale(1.055);
+      animation-timing-function: ease-out;
+    }
+    58%,
+    100% {
+      transform: scale(1);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {

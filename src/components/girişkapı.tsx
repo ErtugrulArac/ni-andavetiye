@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Kalp from "@/components/kalp";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -13,6 +14,9 @@ const KAYNAK_EN = 1080;
 const KAYNAK_BOY = 1916;
 /** 620w setinin gerçek yüksekliği (ffmpeg scale=620:-2 sonucu) */
 const KUCUK_BOY = 1100;
+
+/** Kareler hemen inse bile kalp çizilip birkaç kez atsın (ms) */
+const EN_AZ_YUKLEME = 2200;
 
 type Kalite = 620 | 1080;
 
@@ -84,12 +88,17 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
       });
 
     const sira = Array.from({ length: KARE_SAYISI }, (_, k) => k + 1);
-    Promise.all(sira.map(indir)).then(() => {
+    let zamanlayici: ReturnType<typeof setTimeout> | undefined;
+    const enAzSure = new Promise<void>((bitti) => {
+      zamanlayici = setTimeout(bitti, EN_AZ_YUKLEME);
+    });
+    Promise.all([enAzSure, ...sira.map(indir)]).then(() => {
       if (!iptal) setHazir(true);
     });
 
     return () => {
       iptal = true;
+      clearTimeout(zamanlayici);
     };
   }, []);
 
@@ -201,29 +210,24 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* yükleniyor katmanı */}
+        {/* yükleniyor katmanı — gecikme, kalbin çizimi bitsin diye */}
         <div
-          className={`absolute inset-0 flex items-center justify-center bg-[#c9a287] transition-opacity duration-700 ${
-            hazir ? "pointer-events-none opacity-0" : "opacity-100"
+          role="progressbar"
+          aria-label="Davetiye yükleniyor"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={yuzde}
+          className={`absolute inset-0 flex items-center justify-center bg-[#c9a287] transition-[opacity,visibility] duration-1000 ease-in-out ${
+            hazir ? "pointer-events-none invisible opacity-0 delay-800" : "opacity-100"
           }`}
         >
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-px w-40 overflow-hidden bg-[#5c4330]/20">
-              <div
-                className="h-full bg-[#5c4330]/70 transition-[width] duration-200 ease-out"
-                style={{ width: `${yuzde}%` }}
-              />
-            </div>
-            <span className="text-[0.7rem] tracking-[0.3em] text-[#5c4330]/60 uppercase">
-              {yuzde}%
-            </span>
-          </div>
+          <Kalp ilerleme={yuzde / 100} />
         </div>
 
         {/* scroll ipucu */}
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-10 transition-opacity duration-700 motion-reduce:hidden ${
-            hazir ? "opacity-100" : "opacity-0"
+            hazir ? "opacity-100 delay-1800" : "opacity-0"
           }`}
         >
           <div ref={ipucuRef} className="flex flex-col items-center gap-3">
