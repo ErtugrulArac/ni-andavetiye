@@ -3,7 +3,7 @@ import Karsilama from "@/components/karşılama";
 
 export default function Home() {
   return (
-    <main className="bg-[#d6b19a]">
+    <main className="bg-[#f0ece4]">
       {/* Karsilama, kapı açılınca kapının içinde görünür */}
       <GirisKapi>
         <Karsilama />

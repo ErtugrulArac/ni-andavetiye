@@ -26,7 +26,7 @@ function kareYolu(kalite: Kalite, i: number) {
 
 /**
  * Ekran ve bağlantıya göre hangi kare setini indireceğimizi seçer.
- * 620w set ~3.3MB, 1080w set ~4.9MB.
+ * 620w set ~3.3MB, 1080w set ~5.7MB.
  */
 function kaliteSec(): Kalite {
   const bag = (
@@ -233,7 +233,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
       ref={sarmalRef}
       aria-label="Giriş kapısı"
       // 350vh = kapının scroll uzunluğu; büyütmek animasyonu yavaşlatır
-      className="relative h-[350vh] w-full shrink-0 bg-[#d6b19a] motion-reduce:h-dvh"
+      className="relative h-[350vh] w-full shrink-0 bg-[#f0ece4] motion-reduce:h-dvh"
     >
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <canvas ref={canvasRef} className="block h-full w-full" />
@@ -255,7 +255,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={yuzde}
-          className={`absolute inset-0 flex items-center justify-center bg-[#c9a287] transition-[opacity,visibility] duration-1000 ease-in-out ${
+          className={`absolute inset-0 flex items-center justify-center bg-[#e9e3d8] transition-[opacity,visibility] duration-1000 ease-in-out ${
             hazir ? "pointer-events-none invisible opacity-0 delay-800" : "opacity-100"
           }`}
         >
