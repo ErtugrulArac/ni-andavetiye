@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Patrick_Hand } from "next/font/google";
 import Davetiye from "@/components/davetiye";
 import Eller from "@/components/eller";
+import KatilimBilgisi from "@/components/katılımbilgisi";
 import Konum from "@/components/konum";
 import type { Durum } from "@/components/sahne";
 import Tarih from "@/components/tarih";
@@ -22,14 +23,15 @@ const BASLIK = "Nişanlanıyoruz";
 const BUTON_YAZISI = "Davetiyeyi Aç";
 
 /** Alttaki kalplerin sırası ve ekran okuyucudaki adları */
-const KISIMLAR = ["Karşılama", "Davetiye", "Tarih", "Konum"];
+const KISIMLAR = ["Karşılama", "Davetiye", "Tarih", "Konum", "Katılım"];
 
 /** Kısım düğmelerindeki küçük kalp (yükleme ekranındakinin sade hali) */
 const KUCUK_KALP =
   "M104 168C70 147 27 120 24 76 22 46 44 28 66 32 88 36 98 56 99 80 102 52 122 22 150 26 178 30 185 64 167 95 153 119 128 140 104 168Z";
 
 /**
- * Kapının içindeki kısımlar aynı alanda durur: karşılama, davetiye, tarih, konum.
+ * Kapının içindeki kısımlar aynı alanda durur: karşılama, davetiye, tarih,
+ * konum, katılım.
  * İleri gidince kısım yukarı kayar, yenisi alttan gelir; geri dönünce tersi.
  * data-belir olanlar kapı açılırken scroll'la belirir (bkz. girişkapı.tsx).
  */
@@ -38,6 +40,7 @@ export default function Karsilama() {
   const davetiyeRef = useRef<HTMLElement>(null);
   const tarihRef = useRef<HTMLElement>(null);
   const konumRef = useRef<HTMLElement>(null);
+  const katilimRef = useRef<HTMLElement>(null);
 
   const durum = (sira: number): Durum =>
     sira === kisim ? "simdi" : sira < kisim ? "once" : "sonra";
@@ -59,6 +62,12 @@ export default function Karsilama() {
     setKisim(3);
     requestAnimationFrame(() =>
       konumRef.current?.focus({ preventScroll: true }),
+    );
+  };
+  const katilimaGec = () => {
+    setKisim(4);
+    requestAnimationFrame(() =>
+      katilimRef.current?.focus({ preventScroll: true }),
     );
   };
 
@@ -100,7 +109,11 @@ export default function Karsilama() {
       </div>
 
       <div data-davetiye className="karsilama-davetiye">
-        <Konum durum={durum(3)} ref={konumRef} />
+        <Konum durum={durum(3)} ref={konumRef} onIleri={katilimaGec} />
+      </div>
+
+      <div data-davetiye className="karsilama-davetiye">
+        <KatilimBilgisi durum={durum(4)} ref={katilimRef} />
       </div>
 
       <nav aria-label="Davetiyenin kısımları" className="kisimlar">

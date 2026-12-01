@@ -408,8 +408,8 @@
   color: rgba(74, 47, 37, 0.75);
 }
 
-.konum-tarif {
-  margin-top: 0.6em;
+.konum-ileri {
+  margin-top: 0.4em;
 }
 
 .konum-linkler {
@@ -421,7 +421,7 @@
 }
 
 .konum-linkler a {
-  padding: 0.45em 0.8em;
+  padding: 0.45em 0.6em;
   color: #8e1f2b;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -435,7 +435,7 @@
 
 /* kısa ekranlarda haritaya yer açılsın */
 @media (max-width: 639px) and (min-aspect-ratio: 1/2), (max-height: 480px) {
-  .konum-fiyonk {
+  .kisa-ekranda-gizli {
     display: none;
   }
 
@@ -455,7 +455,7 @@
 .kisim {
   display: grid;
   place-items: center;
-  width: 28px;
+  width: 26px;
   height: 44px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

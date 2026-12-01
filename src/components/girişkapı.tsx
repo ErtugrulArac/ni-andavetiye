@@ -18,6 +18,10 @@ const KUCUK_BOY = 1100;
 /** Kareler hemen inse bile kalp çizilip birkaç kez atsın (ms) */
 const EN_AZ_YUKLEME = 2200;
 
+/** Ziyaret kaydı (bkz. api/ziyaret) için açılıştaki bilgilendirme */
+const GIZLILIK =
+  "Bu davetiyede ziyaret zamanı, IP adresi, yaklaşık konum ve cihaz türü kaydedilir.";
+
 type Kalite = 620 | 1080;
 
 function kareYolu(kalite: Kalite, i: number) {
@@ -250,16 +254,22 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
 
         {/* yükleniyor katmanı — gecikme, kalbin çizimi bitsin diye */}
         <div
-          role="progressbar"
-          aria-label="Davetiye yükleniyor"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={yuzde}
           className={`absolute inset-0 flex items-center justify-center bg-[#e9e3d8] transition-[opacity,visibility] duration-1000 ease-in-out ${
             hazir ? "pointer-events-none invisible opacity-0 delay-800" : "opacity-100"
           }`}
         >
-          <Kalp ilerleme={yuzde / 100} />
+          <div
+            role="progressbar"
+            aria-label="Davetiye yükleniyor"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={yuzde}
+          >
+            <Kalp ilerleme={yuzde / 100} />
+          </div>
+          <p className="absolute inset-x-8 bottom-[5svh] text-center text-xs leading-relaxed text-balance text-[#5c4330]">
+            {GIZLILIK}
+          </p>
         </div>
 
         {/* scroll ipucu */}

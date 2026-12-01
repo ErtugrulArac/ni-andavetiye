@@ -5,9 +5,9 @@ import ParlakButon from "@/components/ui/parlak-buton";
 
 /* ---- tarih bilgileri: yazıları buradan değiştirin ---- */
 const BASLIK = "Nişan Tarihimiz";
-const AY = "Şubat";
+const AY = "Aralık";
 const GUN = "12";
-const YIL = "2027";
+const YIL = "2026";
 const SAAT = "17.00";
 const MESAJ = "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
 const YEMEK = "Nişanımız yemeklidir";

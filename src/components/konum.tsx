@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Fiyonk, Satir, type KisimProps } from "@/components/sahne";
-import { ParlakLink } from "@/components/ui/parlak-buton";
+import ParlakButon from "@/components/ui/parlak-buton";
 
 /* ---- konum bilgileri (Google Haritalar işletme kaydından) ---- */
 const BASLIK = "Nişan Yerimiz";
@@ -9,6 +9,7 @@ const KAT = "Üst Kat";
 const ADRES = ["Erzurum Yolu Üzeri 2. km", "Oltu / Erzurum"];
 const TELEFON = "+905313310755";
 const KOORDINAT = "40.5360963,41.9601517";
+const BUTON_YAZISI = "Katılımı Bildir";
 const PLACE_ID = "ChIJK8lBI7chaUARktjHJ69psKs";
 
 const YOL_TARIFI = `https://www.google.com/maps/dir/?${new URLSearchParams({
@@ -80,7 +81,11 @@ function CizimHarita() {
 }
 
 /** 4. kısım: mekân, çizim harita, yol tarifi ve telefon */
-export default function Konum({ durum, ref }: KisimProps) {
+export default function Konum({
+  durum,
+  ref,
+  onIleri,
+}: KisimProps & { onIleri: () => void }) {
   return (
     <section
       ref={ref}
@@ -89,7 +94,7 @@ export default function Konum({ durum, ref }: KisimProps) {
       data-durum={durum}
       className="davetiye davetiye-dolu konum"
     >
-      <Satir sira={0} className="konum-fiyonk">
+      <Satir sira={0} className="kisa-ekranda-gizli">
         <Fiyonk />
       </Satir>
 
@@ -122,17 +127,18 @@ export default function Konum({ durum, ref }: KisimProps) {
         </a>
       </Satir>
 
-      <Satir sira={5} className="konum-tarif">
-        <ParlakLink href={YOL_TARIFI} target="_blank" rel="noopener noreferrer">
-          Yol Tarifi Al
-        </ParlakLink>
-      </Satir>
-
-      <Satir sira={6} className="konum-linkler">
+      <Satir sira={5} className="konum-linkler">
+        <a href={YOL_TARIFI} target="_blank" rel="noopener noreferrer">
+          Yol Tarifi
+        </a>
         <a href={HARITA} target="_blank" rel="noopener noreferrer">
-          Haritada Aç
+          Harita
         </a>
         <a href={`tel:${TELEFON}`}>Mekânı Ara</a>
+      </Satir>
+
+      <Satir sira={6} className="konum-ileri">
+        <ParlakButon onClick={onIleri}>{BUTON_YAZISI}</ParlakButon>
       </Satir>
     </section>
   );

@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode, Ref } from "react";
 /** once: yukarıda bekler, simdi: görünür, sonra: aşağıda bekler */
 export type Durum = "once" | "simdi" | "sonra";
 
-/** Davetiye, tarih ve konum kısımlarının ortak özellikleri */
+/** İlki dışındaki kısımların ortak özellikleri */
 export type KisimProps = {
   durum: Durum;
   ref: Ref<HTMLElement>;
