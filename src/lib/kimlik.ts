@@ -18,26 +18,24 @@ function yeniKimlik() {
   ].join("-");
 }
 
-const bellek = new Map<string, string>();
+const ANAHTAR = "katilim-kimlik";
+let bellek = "";
 
-/**
- * Tarayıcıda saklanan rastgele kimlik: aynı cihaz tabloda tek satırda kalır.
- * Katılım ve ziyaret farklı anahtar kullanır; ikisi birbirine bağlanmaz.
- */
-export function cihazKimligi(anahtar: "katilim-kimlik" | "ziyaret-kimlik") {
-  let kimlik = bellek.get(anahtar) ?? "";
-  if (kimlik) return kimlik;
+/** Tarayıcıda saklanan rastgele kimlik: aynı cihazın cevabı tek satırda kalır. */
+export function cihazKimligi() {
+  if (bellek) return bellek;
+  let kimlik = "";
   try {
-    kimlik = localStorage.getItem(anahtar) ?? "";
+    kimlik = localStorage.getItem(ANAHTAR) ?? "";
   } catch {
     // depolama kapalıysa kimlik yalnızca sayfa açıkken geçerli olur
   }
   if (!kimlikGecerli(kimlik)) {
     kimlik = yeniKimlik();
     try {
-      localStorage.setItem(anahtar, kimlik);
+      localStorage.setItem(ANAHTAR, kimlik);
     } catch {}
   }
-  bellek.set(anahtar, kimlik);
+  bellek = kimlik;
   return kimlik;
 }

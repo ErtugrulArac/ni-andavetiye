@@ -2,7 +2,12 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { KALEM_YOLU, MUREKKEP } from "@/components/kalp";
-import { Fiyonk, Satir, type KisimProps } from "@/components/sahne";
+import {
+  Fiyonk,
+  Isimler,
+  Satir,
+  type KisimProps,
+} from "@/components/sahne";
 import ParlakButon from "@/components/ui/parlak-buton";
 import {
   adDuzelt,
@@ -16,15 +21,22 @@ import "./katilim.css";
 /* ---- katılım yazıları: buradan değiştirin ---- */
 const BASLIK = "Katılım Bilgisi";
 const SORU = "Aramızda olacak mısınız?";
-/* örnek: "Lütfen 8 Aralık'a kadar bildiriniz"; boş bırakılırsa görünmez */
-const SON_TARIH_YAZISI = "";
 const DIZE =
   "Mutluluk paylaştıkça çoğalır; varlığınız soframıza bereket, gönlümüze neşe katar.";
 const AD_ZORUNLU = "Ad soyad bilgisi zorunludur.";
 const AD_GECERSIZ = "Lütfen geçerli bir ad soyad yazın.";
-const TESEKKUR = "Teşekkürler";
-const GELIYOR_MESAJI = "Cevabınız bize ulaştı. Sizi aramızda görmek için sabırsızlanıyoruz.";
-const GELMIYOR_MESAJI = "Cevabınız bize ulaştı. Sizi aramızda göremeyeceğimiz için üzgünüz.";
+const ULASTI = "Cevabınız bize ulaştı.";
+/* cevap gönderilince görünen mesajlar */
+const GELIYOR = {
+  baslik: "Çok mutlu olduk!",
+  mesaj:
+    "Geleceğinizi bilmek bize ayrı bir heyecan verdi. Soframızda yeriniz hazır, sizi ağırlamak için gün sayıyoruz.",
+};
+const GELMIYOR = {
+  baslik: "Canınız sağ olsun",
+  mesaj:
+    "Keşke o gün aramızda olabilseydiniz. Gönlümüzdeki yeriniz hep ayrı. Planınız değişirse başımızın üstünde yeriniz var.",
+};
 
 /** Cevap kaydedilince yükleme ekranındaki kalp yeniden çizilir. */
 function CizilenKalp() {
@@ -59,6 +71,7 @@ export default function KatilimBilgisi({ durum, ref }: KisimProps) {
   const hataId = useId();
 
   const gonderiliyor = asama === "gonderiliyor";
+  const sonuc = katiliyor ? GELIYOR : GELMIYOR;
   const adHatali = hata === AD_ZORUNLU || hata === AD_GECERSIZ;
 
   const gonder = async (olay: FormEvent<HTMLFormElement>) => {
@@ -84,7 +97,7 @@ export default function KatilimBilgisi({ durum, ref }: KisimProps) {
       ad: temizAd,
       katiliyor,
       kisi: katiliyor ? kisi : 0,
-      kimlik: cihazKimligi("katilim-kimlik"),
+      kimlik: cihazKimligi(),
     };
 
     let kaydedildi = false;
@@ -126,13 +139,15 @@ export default function KatilimBilgisi({ durum, ref }: KisimProps) {
       {asama === "tamam" ? (
         <Satir sira={0}>
           <div className="katilim-sonuc">
+            <p className="davetiye-isim">
+              <Isimler />
+            </p>
             <CizilenKalp />
             <h2 ref={sonucRef} tabIndex={-1} className="katilim-tesekkur">
-              {TESEKKUR}
+              {sonuc.baslik}
             </h2>
-            <p className="davetiye-mesaj">
-              {katiliyor ? GELIYOR_MESAJI : GELMIYOR_MESAJI}
-            </p>
+            <p className="davetiye-mesaj">{sonuc.mesaj}</p>
+            <p className="katilim-ulasti">{ULASTI}</p>
             <button type="button" onClick={degistir} className="katilim-degistir">
               Cevabımı değiştir
             </button>
@@ -150,9 +165,6 @@ export default function KatilimBilgisi({ durum, ref }: KisimProps) {
 
           <Satir sira={2}>
             <p className="davetiye-mesaj">{SORU}</p>
-            {SON_TARIH_YAZISI && (
-              <p className="katilim-son-tarih">{SON_TARIH_YAZISI}</p>
-            )}
           </Satir>
 
           <Satir sira={3} className="katilim-ad">

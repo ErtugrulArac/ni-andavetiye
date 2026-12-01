@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Patrick_Hand } from "next/font/google";
 import Davetiye from "@/components/davetiye";
 import Eller from "@/components/eller";
 import KatilimBilgisi from "@/components/katılımbilgisi";
@@ -9,12 +8,8 @@ import Konum from "@/components/konum";
 import type { Durum } from "@/components/sahne";
 import Tarih from "@/components/tarih";
 import ParlakButon from "@/components/ui/parlak-buton";
+import { elYazisi } from "@/lib/yazi";
 import "./karsilama.css";
-
-const elYazisi = Patrick_Hand({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-});
 
 /* ---- davetiye bilgileri: yazıları buradan değiştirin ---- */
 const ISIM_1 = "İrem";

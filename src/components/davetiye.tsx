@@ -1,8 +1,12 @@
-import { Fiyonk, Satir, type KisimProps } from "@/components/sahne";
+import {
+  Fiyonk,
+  Isimler,
+  Satir,
+  type KisimProps,
+} from "@/components/sahne";
 import ParlakButon from "@/components/ui/parlak-buton";
 
-/* ---- davetiye bilgileri: yazıları buradan değiştirin ---- */
-const ISIMLER = ["İrem", "Sefa Eren"];
+/* ---- davetiye bilgileri: buradan değiştirin (isimler sahne.tsx'te) ---- */
 const UST_YAZI = "Nişana Davet";
 const MESAJ =
   "Birlikte attığımız bu ilk adımda, mutluluğumuzu sizlerle paylaşmak isteriz.";
@@ -34,10 +38,7 @@ export default function Davetiye({
 
       <Satir sira={2}>
         <h2 className="davetiye-isim">
-          <span className="davetiye-isim-satir">
-            {ISIMLER[0]} <em>ve</em>
-          </span>{" "}
-          <span className="davetiye-isim-satir">{ISIMLER[1]}</span>
+          <Isimler />
         </h2>
       </Satir>
 

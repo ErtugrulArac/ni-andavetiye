@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Kalp from "@/components/kalp";
+import { elYazisi } from "@/lib/yazi";
+import "./kaydir.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -17,10 +19,6 @@ const KUCUK_BOY = 1100;
 
 /** Kareler hemen inse bile kalp çizilip birkaç kez atsın (ms) */
 const EN_AZ_YUKLEME = 2200;
-
-/** Ziyaret kaydı (bkz. api/ziyaret) için açılıştaki bilgilendirme */
-const GIZLILIK =
-  "Bu davetiyede ziyaret zamanı, IP adresi, yaklaşık konum ve cihaz türü kaydedilir.";
 
 type Kalite = 620 | 1080;
 
@@ -254,35 +252,33 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
 
         {/* yükleniyor katmanı — gecikme, kalbin çizimi bitsin diye */}
         <div
+          role="progressbar"
+          aria-label="Davetiye yükleniyor"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={yuzde}
           className={`absolute inset-0 flex items-center justify-center bg-[#e9e3d8] transition-[opacity,visibility] duration-1000 ease-in-out ${
             hazir ? "pointer-events-none invisible opacity-0 delay-800" : "opacity-100"
           }`}
         >
-          <div
-            role="progressbar"
-            aria-label="Davetiye yükleniyor"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={yuzde}
-          >
-            <Kalp ilerleme={yuzde / 100} />
-          </div>
-          <p className="absolute inset-x-8 bottom-[5svh] text-center text-xs leading-relaxed text-balance text-[#5c4330]">
-            {GIZLILIK}
-          </p>
+          <Kalp ilerleme={yuzde / 100} />
         </div>
 
         {/* scroll ipucu */}
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-10 transition-opacity duration-700 motion-reduce:hidden ${
+          className={`pointer-events-none absolute inset-x-0 bottom-[max(2.5rem,env(safe-area-inset-bottom))] transition-opacity duration-700 motion-reduce:hidden ${
             hazir ? "opacity-100 delay-1800" : "opacity-0"
           }`}
         >
-          <div ref={ipucuRef} className="flex flex-col items-center gap-3">
-            <span className="text-[0.7rem] tracking-[0.3em] text-[#5c4330]/70 uppercase">
-              Kaydırın
-            </span>
-            <span className="h-10 w-px animate-pulse bg-gradient-to-b from-[#5c4330]/60 to-transparent" />
+          {/* GSAP dıştakini soldurur, yukarı aşağı hareket içtekinde (kaydir.css) */}
+          <div ref={ipucuRef} className="flex justify-center">
+            <div className={`kaydir ${elYazisi.className}`}>
+              <span className="kaydir-yazi">Kapıyı açmak için kaydırın</span>
+              <svg className="kaydir-ok" viewBox="0 0 32 24" aria-hidden="true">
+                <path d="M7 3.5 Q11.5 8.5 16 11 Q20.5 8.5 25 3.5" />
+                <path d="M7 12.5 Q11.5 17.5 16 20 Q20.5 17.5 25 12.5" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
