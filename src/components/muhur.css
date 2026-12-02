@@ -1,0 +1,117 @@
+/*
+ * Açılıştaki ipucu: kapının ortasındaki yuvarlak mühürden bordo halkalar
+ * yayılır, altında "Dokunun" yazar.
+ *
+ * Kapı görseli ekranı "cover" ile kaplar; mühür görselin ortasında,
+ * 1080x1916 kaynakta (540, 953) noktasında ve yaklaşık 91 px yarıçaplı.
+ * --o: kaynak görseldeki 1 pikselin ekrandaki karşılığı.
+ */
+.muhur {
+  container-type: size;
+}
+
+.muhur-alan {
+  --o: max(100cqw / 1080, 100cqh / 1916);
+  --r: calc(var(--o) * 91);
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--o) * 5);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transform: translate(-50%, -50%);
+}
+
+/* mührün kendisi hafifçe parlar */
+.muhur-isik {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: muhur-isik 2.4s ease-in-out infinite;
+}
+
+/* dışa doğru yayılan halkalar */
+.muhur-halka {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(142 31 43 / 0.75);
+  border-radius: 50%;
+  opacity: 0;
+  animation: muhur-halka 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.muhur-halka:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.muhur-halka:nth-child(4) {
+  animation-delay: 1.6s;
+}
+
+.muhur-yazi {
+  position: absolute;
+  /* halkanın büyüyüp ulaştığı yerin altında */
+  top: calc(100% + var(--r) * 0.95 + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8e1f2b;
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  -webkit-text-stroke: 0.02em currentColor;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-shadow:
+    0 0 6px #fdf9f1,
+    0 0 14px #fdf9f1,
+    0 0 24px #fdf9f1;
+  animation: muhur-yazi 2.4s ease-in-out infinite;
+}
+
+@keyframes muhur-halka {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes muhur-isik {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgb(142 31 43 / 0.35),
+      0 0 18px 4px rgb(142 31 43 / 0.18);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 3px rgb(142 31 43 / 0.7),
+      0 0 34px 10px rgb(142 31 43 / 0.32);
+  }
+}
+
+@keyframes muhur-yazi {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muhur-isik,
+  .muhur-halka,
+  .muhur-yazi {
+    animation: none;
+  }
+}

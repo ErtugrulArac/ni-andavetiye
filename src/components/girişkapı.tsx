@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import Kalp from "@/components/kalp";
 import { elYazisi } from "@/lib/yazi";
-import "./kaydir.css";
+import "./muhur.css";
 
 gsap.registerPlugin(useGSAP);
 
@@ -296,17 +296,19 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           <Kalp ilerleme={yuzde / 100} />
         </div>
 
-        {/* kaydırma ipucu: ilk harekette kaybolur */}
+        {/* açılış ipucu: mühürden halkalar yayılır, ilk harekette kaybolur */}
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-[max(2.5rem,env(safe-area-inset-bottom))] transition-opacity duration-700 motion-reduce:hidden ${
+          className={`muhur pointer-events-none absolute inset-0 transition-opacity duration-700 motion-reduce:hidden ${
             hazir ? "opacity-100 delay-1800" : "opacity-0"
           }`}
         >
-          {/* GSAP dıştakini soldurur, yukarı aşağı hareket içtekinde (kaydir.css) */}
-          <div ref={ipucuRef} className="flex justify-center">
-            <div className={`kaydir ${elYazisi.className}`}>
-              Kapıyı açmak için kaydırın
-            </div>
+          {/* GSAP bunu soldurur; halkaların yeri ve hareketi muhur.css'te */}
+          <div ref={ipucuRef} className="muhur-alan">
+            <span className="muhur-isik" />
+            <span className="muhur-halka" />
+            <span className="muhur-halka" />
+            <span className="muhur-halka" />
+            <span className={`muhur-yazi ${elYazisi.className}`}>Dokunun</span>
           </div>
         </div>
       </div>
