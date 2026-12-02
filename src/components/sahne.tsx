@@ -9,17 +9,19 @@ export type KisimProps = {
   ref: Ref<HTMLElement>;
 };
 
-/* ---- davetiye ve teşekkür sayfasındaki isimler: buradan değiştirin ---- */
+/* ---- ilk ekran ve davetiyedeki isimler: buradan değiştirin ---- */
 const ISIMLER = ["İrem Esra", "Sefa Eren"];
 
-/** Telefonda iki satır, geniş ekranda tek satır; davetiye-isim içinde kullanılır */
-export function Isimler() {
+/**
+ * İsimler alt alta ve ortalı, bağlaç ortada.
+ * Kapsayan öğe "isimler" sınıfını taşır.
+ */
+export function Isimler({ baglac }: { baglac: string }) {
   return (
     <>
-      <span className="davetiye-isim-satir">
-        {ISIMLER[0]} <em>ve</em>
-      </span>{" "}
-      <span className="davetiye-isim-satir">{ISIMLER[1]}</span>
+      <span className="isimler-satir">{ISIMLER[0]}</span>{" "}
+      <span className="isimler-baglac">{baglac}</span>{" "}
+      <span className="isimler-satir">{ISIMLER[1]}</span>
     </>
   );
 }

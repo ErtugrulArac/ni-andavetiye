@@ -37,8 +37,8 @@ export default function Davetiye({
       </Satir>
 
       <Satir sira={2}>
-        <h2 className="davetiye-isim">
-          <Isimler />
+        <h2 className="davetiye-isim isimler">
+          <Isimler baglac="ve" />
         </h2>
       </Satir>
 

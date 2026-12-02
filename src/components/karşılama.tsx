@@ -3,22 +3,19 @@
 import { useRef, useState } from "react";
 import Davetiye from "@/components/davetiye";
 import Eller from "@/components/eller";
-import KatilimBilgisi from "@/components/katılımbilgisi";
 import Konum from "@/components/konum";
-import type { Durum } from "@/components/sahne";
+import { Isimler, type Durum } from "@/components/sahne";
 import Tarih from "@/components/tarih";
 import ParlakButon from "@/components/ui/parlak-buton";
-import { elYazisi } from "@/lib/yazi";
+import { elYazisi, isimYazisi } from "@/lib/yazi";
 import "./karsilama.css";
 
-/* ---- davetiye bilgileri: yazıları buradan değiştirin ---- */
-const ISIM_1 = "İrem Esra";
-const ISIM_2 = "Sefa Eren";
+/* ---- davetiye bilgileri: yazıları buradan değiştirin (isimler sahne.tsx'te) ---- */
 const BASLIK = "Nişanlanıyoruz";
 const BUTON_YAZISI = "Davetiyeyi Aç";
 
 /** Alttaki kalplerin sırası ve ekran okuyucudaki adları */
-const KISIMLAR = ["Karşılama", "Davetiye", "Tarih", "Konum", "Katılım"];
+const KISIMLAR = ["Karşılama", "Davetiye", "Tarih", "Konum"];
 
 /** Kısım düğmelerindeki küçük kalp (yükleme ekranındakinin sade hali) */
 const KUCUK_KALP =
@@ -26,7 +23,7 @@ const KUCUK_KALP =
 
 /**
  * Kapının içindeki kısımlar aynı alanda durur: karşılama, davetiye, tarih,
- * konum, katılım.
+ * konum.
  * İleri gidince kısım yukarı kayar, yenisi alttan gelir; geri dönünce tersi.
  * data-belir olanlar kapı açılınca sırayla belirir (bkz. girişkapı.tsx).
  */
@@ -35,7 +32,6 @@ export default function Karsilama() {
   const davetiyeRef = useRef<HTMLElement>(null);
   const tarihRef = useRef<HTMLElement>(null);
   const konumRef = useRef<HTMLElement>(null);
-  const katilimRef = useRef<HTMLElement>(null);
 
   const durum = (sira: number): Durum =>
     sira === kisim ? "simdi" : sira < kisim ? "once" : "sonra";
@@ -59,32 +55,24 @@ export default function Karsilama() {
       konumRef.current?.focus({ preventScroll: true }),
     );
   };
-  const katilimaGec = () => {
-    setKisim(4);
-    requestAnimationFrame(() =>
-      katilimRef.current?.focus({ preventScroll: true }),
-    );
-  };
 
   return (
-    <div className={`${elYazisi.className} karsilama text-[#4a2f25]`}>
+    <div
+      className={`${elYazisi.className} ${isimYazisi.variable} karsilama text-[#4a2f25]`}
+    >
       <div
         data-durum={durum(0)}
         className="karsilama-ilk flex w-full flex-col items-center pt-[5svh] text-center sm:pt-0"
       >
         <div data-belir className="flex w-full justify-center">
-          <Eller className="h-auto w-[min(92%,34svh)] sm:w-[min(100%,48svh)]" />
+          <Eller className="h-auto w-[min(92%,27svh)] sm:w-[min(100%,48svh)]" />
         </div>
 
         <h1
           data-belir
-          className="mt-[3svh] text-[clamp(1.75rem,min(10.4vw,9svh),4.25rem)] leading-[1.05] whitespace-nowrap"
+          className="isimler mt-[2.5svh] text-[clamp(1.85rem,min(9.4vw,8svh),3.8rem)] whitespace-nowrap"
         >
-          {/* telefonda iki satır, geniş ekranda tek satır */}
-          <span className="block sm:inline">
-            {ISIM_1} <span className="text-[#8e1f2b]">&amp;</span>
-          </span>{" "}
-          <span className="block sm:inline">{ISIM_2}</span>
+          <Isimler baglac="&" />
         </h1>
 
         <p
@@ -108,11 +96,7 @@ export default function Karsilama() {
       </div>
 
       <div data-davetiye className="karsilama-davetiye">
-        <Konum durum={durum(3)} ref={konumRef} onIleri={katilimaGec} />
-      </div>
-
-      <div data-davetiye className="karsilama-davetiye">
-        <KatilimBilgisi durum={durum(4)} ref={katilimRef} />
+        <Konum durum={durum(3)} ref={konumRef} />
       </div>
 
       <nav aria-label="Davetiyenin kısımları" className="kisimlar">
