@@ -273,11 +273,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           {/* GSAP dıştakini soldurur, yukarı aşağı hareket içtekinde (kaydir.css) */}
           <div ref={ipucuRef} className="flex justify-center">
             <div className={`kaydir ${elYazisi.className}`}>
-              <span className="kaydir-yazi">Kapıyı açmak için kaydırın</span>
-              <svg className="kaydir-ok" viewBox="0 0 32 24" aria-hidden="true">
-                <path d="M7 3.5 Q11.5 8.5 16 11 Q20.5 8.5 25 3.5" />
-                <path d="M7 12.5 Q11.5 17.5 16 20 Q20.5 17.5 25 12.5" />
-              </svg>
+              Kapıyı açmak için kaydırın
             </div>
           </div>
         </div>

@@ -1,69 +1,30 @@
-/* Açılıştaki kaydırma ipucu: kapının çizgisi ve çiçekler üstünde de okunur */
+/* Açılıştaki kaydırma ipucu: yalnızca yazı, yukarı aşağı oynar.
+ * Krem gölge, kapının çizgisi ve çiçekler üstünde de okunmasını sağlar. */
 .kaydir {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.7rem 1.6rem 0.75rem;
-  border: 1px solid rgb(142 31 43 / 0.35);
-  border-radius: 1.4rem;
-  background: rgb(253 249 241 / 0.95);
-  box-shadow:
-    0 0 0 4px rgb(253 249 241 / 0.6),
-    0 10px 26px rgb(92 67 48 / 0.28);
   color: #8e1f2b;
-  animation: kaydir-oyna 1.8s ease-in-out infinite;
-}
-
-.kaydir-yazi {
-  font-size: clamp(1.3rem, 5.8vw, 1.7rem);
+  font-size: clamp(1.35rem, 6vw, 1.75rem);
   line-height: 1.15;
   white-space: nowrap;
-}
-
-.kaydir-ok {
-  width: 1.9rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* oklar sırayla koyulaşır, göz aşağı doğru iner */
-.kaydir-ok path {
-  animation: kaydir-ok 1.8s ease-in-out infinite;
-}
-
-.kaydir-ok path + path {
-  animation-delay: 0.25s;
+  text-shadow:
+    0 0 6px #fdf9f1,
+    0 0 14px #fdf9f1,
+    0 0 24px #fdf9f1;
+  animation: kaydir-oyna 1.8s ease-in-out infinite;
 }
 
 @keyframes kaydir-oyna {
   0%,
   100% {
-    transform: translateY(-9px);
+    transform: translateY(-8px);
   }
 
   50% {
-    transform: translateY(9px);
-  }
-}
-
-@keyframes kaydir-ok {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-
-  50% {
-    opacity: 1;
+    transform: translateY(8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kaydir,
-  .kaydir-ok path {
+  .kaydir {
     animation: none;
   }
 }
