@@ -10,7 +10,7 @@ export type KisimProps = {
 };
 
 /* ---- davetiye ve teşekkür sayfasındaki isimler: buradan değiştirin ---- */
-const ISIMLER = ["İrem", "Sefa Eren"];
+const ISIMLER = ["İrem Esra", "Sefa Eren"];
 
 /** Telefonda iki satır, geniş ekranda tek satır; davetiye-isim içinde kullanılır */
 export function Isimler() {

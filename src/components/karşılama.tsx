@@ -12,7 +12,7 @@ import { elYazisi } from "@/lib/yazi";
 import "./karsilama.css";
 
 /* ---- davetiye bilgileri: yazıları buradan değiştirin ---- */
-const ISIM_1 = "İrem";
+const ISIM_1 = "İrem Esra";
 const ISIM_2 = "Sefa Eren";
 const BASLIK = "Nişanlanıyoruz";
 const BUTON_YAZISI = "Davetiyeyi Aç";
@@ -78,9 +78,13 @@ export default function Karsilama() {
 
         <h1
           data-belir
-          className="mt-[3svh] text-[clamp(1.75rem,min(10.4vw,9svh),4.25rem)] leading-none whitespace-nowrap"
+          className="mt-[3svh] text-[clamp(1.75rem,min(10.4vw,9svh),4.25rem)] leading-[1.05] whitespace-nowrap"
         >
-          {ISIM_1} <span className="text-[#8e1f2b]">&amp;</span> {ISIM_2}
+          {/* telefonda iki satır, geniş ekranda tek satır */}
+          <span className="block sm:inline">
+            {ISIM_1} <span className="text-[#8e1f2b]">&amp;</span>
+          </span>{" "}
+          <span className="block sm:inline">{ISIM_2}</span>
         </h1>
 
         <p
