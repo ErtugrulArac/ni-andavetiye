@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Kalp from "@/components/kalp";
 import { elYazisi } from "@/lib/yazi";
 import "./kaydir.css";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 /** public/frames/kapi/<kalite>/001.webp ... 073.webp */
 const KARE_SAYISI = 73;
@@ -19,6 +18,12 @@ const KUCUK_BOY = 1100;
 
 /** Kareler hemen inse bile kalp çizilip birkaç kez atsın (ms) */
 const EN_AZ_YUKLEME = 2200;
+
+/** Kapının açılma süresi (sn); içerik ardından kendiliğinden belirir */
+const KAPI_SURESI = 2.6;
+
+/** Kapıyı açan tuşlar */
+const TUSLAR = ["ArrowDown", "PageDown", " ", "Enter", "End"];
 
 type Kalite = 620 | 1080;
 
@@ -145,14 +150,15 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
     return () => ro.disconnect();
   }, [hazir]);
 
-  /* ---- scroll'a bağla ---- */
+  /* ---- ilk kaydırmada kapı kendiliğinden açılır ---- */
   useGSAP(
     () => {
-      if (!hazir || !sarmalRef.current) return;
+      const sarmal = sarmalRef.current;
+      if (!hazir || !sarmal) return;
 
       cizRef.current(0);
 
-      // hareket azaltma tercihi: kapıyı açık göster, scroll'a bağlamadan
+      // hareket azaltma tercihi: kapıyı açık göster
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         cizRef.current(KARE_SAYISI - 1);
         gsap.set(icerikRef.current, { autoAlpha: 1 });
@@ -176,56 +182,82 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
       gsap.set(cizilenler, { strokeDashoffset: 1 });
 
       const durum = { k: 0 };
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: sarmalRef.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.6,
-          },
-        })
+      const akis = gsap
+        .timeline({ paused: true })
+        .to(ipucuRef.current, { autoAlpha: 0, duration: 0.4 }, 0)
         .to(
           durum,
           {
             k: KARE_SAYISI - 1,
-            duration: 0.6,
-            ease: "none",
+            duration: KAPI_SURESI,
+            ease: "power1.inOut",
             snap: { k: 1 },
             onUpdate: () => cizRef.current(durum.k),
           },
           0,
         )
-        .to(ipucuRef.current, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0)
         // kapı tamamen açılınca içerik sırayla belirir, kurdele çizilir
-        .set(icerikRef.current, { autoAlpha: 1 }, 0.6)
+        .set(icerikRef.current, { autoAlpha: 1 }, KAPI_SURESI)
         .to(
           belirenler,
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.1,
-            stagger: 0.06,
+            duration: 0.7,
+            stagger: 0.25,
             ease: "power2.out",
           },
-          0.61,
+          KAPI_SURESI + 0.05,
         )
-        // davetiye açıkken geri kaydırılırsa kapıyla birlikte solsun
-        .to(davetiye, { opacity: 1, duration: 0.1, ease: "none" }, 0.61)
+        .to(davetiye, { opacity: 1, duration: 0.5 }, KAPI_SURESI + 0.05)
         .to(
           cizilenler,
           {
             strokeDashoffset: 0,
             autoRound: false, // 0-1 arası değer tam sayıya yuvarlanmasın
-            duration: 0.16,
-            stagger: 0.06,
+            duration: 1,
+            stagger: 0.3,
             ease: "power1.inOut",
           },
-          0.64,
-        )
-        // sondaki pay: mobilde adres çubuğu gizlenince scroll biraz kısalır,
-        // yazı yine de tam görünür hale gelsin
-        .to({}, { duration: 0.08 });
+          KAPI_SURESI + 0.2,
+        );
+
+      // tek bir kaydırma, kaydırma hareketi, dokunma veya tuş yeterli
+      let basladi = false;
+      let dokunY: number | null = null;
+      const basla = () => {
+        if (basladi) return;
+        basladi = true;
+        kaldir();
+        akis.play();
+      };
+      const teker = (e: WheelEvent) => {
+        if (Math.abs(e.deltaY) > 2) basla();
+      };
+      const dokunBasla = (e: TouchEvent) => {
+        dokunY = e.touches[0]?.clientY ?? null;
+      };
+      const dokunKay = (e: TouchEvent) => {
+        const y = e.touches[0]?.clientY;
+        if (dokunY !== null && y !== undefined && Math.abs(y - dokunY) > 12)
+          basla();
+      };
+      const tus = (e: KeyboardEvent) => {
+        if (TUSLAR.includes(e.key)) basla();
+      };
+      const kaldir = () => {
+        window.removeEventListener("wheel", teker);
+        window.removeEventListener("touchstart", dokunBasla);
+        window.removeEventListener("touchmove", dokunKay);
+        window.removeEventListener("keydown", tus);
+        sarmal.removeEventListener("click", basla);
+      };
+      window.addEventListener("wheel", teker, { passive: true });
+      window.addEventListener("touchstart", dokunBasla, { passive: true });
+      window.addEventListener("touchmove", dokunKay, { passive: true });
+      window.addEventListener("keydown", tus);
+      sarmal.addEventListener("click", basla);
+      return kaldir;
     },
     { dependencies: [hazir] },
   );
@@ -234,10 +266,10 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
     <section
       ref={sarmalRef}
       aria-label="Giriş kapısı"
-      // 350vh = kapının scroll uzunluğu; büyütmek animasyonu yavaşlatır
-      className="relative h-[350vh] w-full shrink-0 bg-[#f0ece4] motion-reduce:h-dvh"
+      // sayfa kaymaz: her şey tek ekranda, kapının içinde
+      className="relative h-dvh w-full shrink-0 overflow-hidden bg-[#f0ece4]"
     >
-      <div className="sticky top-0 h-dvh w-full overflow-hidden">
+      <div className="relative h-full w-full">
         <canvas ref={canvasRef} className="block h-full w-full" />
 
         {/* kapının içindeki yazı */}
@@ -264,7 +296,7 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           <Kalp ilerleme={yuzde / 100} />
         </div>
 
-        {/* scroll ipucu */}
+        {/* kaydırma ipucu: ilk harekette kaybolur */}
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-[max(2.5rem,env(safe-area-inset-bottom))] transition-opacity duration-700 motion-reduce:hidden ${
             hazir ? "opacity-100 delay-1800" : "opacity-0"

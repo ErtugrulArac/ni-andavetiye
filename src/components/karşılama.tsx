@@ -28,7 +28,7 @@ const KUCUK_KALP =
  * Kapının içindeki kısımlar aynı alanda durur: karşılama, davetiye, tarih,
  * konum, katılım.
  * İleri gidince kısım yukarı kayar, yenisi alttan gelir; geri dönünce tersi.
- * data-belir olanlar kapı açılırken scroll'la belirir (bkz. girişkapı.tsx).
+ * data-belir olanlar kapı açılınca sırayla belirir (bkz. girişkapı.tsx).
  */
 export default function Karsilama() {
   const [kisim, setKisim] = useState(0);
