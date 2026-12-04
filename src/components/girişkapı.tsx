@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import Kalp from "@/components/kalp";
 import { elYazisi } from "@/lib/yazi";
+import { MASAUSTU } from "@/lib/cihaz";
 import "./muhur.css";
 
 gsap.registerPlugin(useGSAP);
@@ -73,6 +74,9 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
 
   /* ---- kareleri indir ---- */
   useEffect(() => {
+    // masaüstünde davetiye gizli (bkz. masaustu.tsx): kareleri boşuna indirme
+    if (window.matchMedia(MASAUSTU).matches) return;
+
     let iptal = false;
     const kalite = kaliteSec();
     let sayac = 0;

@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 const SITE = "https://iremeren.vercel.app";
 const BASLIK = "İrem Esra & Sefa Eren | Nişan Davetiyesi";
 const ACIKLAMA =
-  "12 Aralık 2026 Cumartesi, saat 16.00'da Oltu'da nişanımıza davetlisiniz.";
+  "12 Aralık 2026 Cumartesi, saat 16.00'da Oltu'da nişanımıza davetlisiniz. Detaylar için tıklayınız.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
