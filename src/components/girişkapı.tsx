@@ -207,23 +207,23 @@ export default function GirisKapi({ children }: { children: ReactNode }) {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.7,
-            stagger: 0.25,
+            duration: 0.55,
+            stagger: 0.18,
             ease: "power2.out",
           },
           KAPI_SURESI + 0.05,
         )
-        .to(davetiye, { opacity: 1, duration: 0.5 }, KAPI_SURESI + 0.05)
+        .to(davetiye, { opacity: 1, duration: 0.4 }, KAPI_SURESI + 0.05)
         .to(
           cizilenler,
           {
             strokeDashoffset: 0,
             autoRound: false, // 0-1 arası değer tam sayıya yuvarlanmasın
-            duration: 1,
-            stagger: 0.3,
+            duration: 0.75,
+            stagger: 0.22,
             ease: "power1.inOut",
           },
-          KAPI_SURESI + 0.2,
+          KAPI_SURESI + 0.15,
         );
 
       // tek bir kaydırma, kaydırma hareketi, dokunma veya tuş yeterli
