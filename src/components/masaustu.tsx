@@ -19,6 +19,15 @@ export default function MasaustuUyari() {
         <h1 className="masaustu-isim">
           İrem Esra <span>&amp;</span> Sefa Eren
         </h1>
+        {/* tarih ve mekân; değişirse tarih.tsx ve konum.tsx ile birlikte güncelleyin */}
+        <dl className="masaustu-bilgi">
+          <dt>Tarih</dt>
+          <dd>
+            <strong>12 Aralık 2026</strong> · Cumartesi · 16.00
+          </dd>
+          <dt>Mekân</dt>
+          <dd>Hacı Baba Cağ Kebap, Üst Kat · Oltu</dd>
+        </dl>
         <span className="masaustu-cizgi" aria-hidden="true" />
         <p className="masaustu-mesaj">
           Dijital davetiyemize yalnızca

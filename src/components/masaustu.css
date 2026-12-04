@@ -76,6 +76,31 @@
   -webkit-text-stroke: 0.035em currentColor;
 }
 
+.masaustu-bilgi {
+  margin-top: 1em;
+  font-size: 1.1em;
+  line-height: 1.45;
+}
+
+/* başlıklar yalnızca ekran okuyucular için */
+.masaustu-bilgi dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.masaustu-bilgi dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.masaustu-bilgi strong {
+  color: #8e1f2b;
+  font-weight: 400;
+}
+
 .masaustu-cizgi {
   width: 5em;
   height: 1px;
